@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guía de recorrido · Operador IA Intensivo 2026</title>
+<style>
+  :root{
+    --bg:#161b26; --panel:#222937; --panel2:#2b3343; --line:#3a4356;
+    --text:#eef1f7; --muted:#a3acbf;
+    --violet:#8b2be2; --violet-soft:#a35cf0;
+    --pink:#ff3fa4; --blue:#33a1ff; --yellow:#ffd23f; --green:#2bd99f;
+    --radius:16px;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--bg);color:var(--text);
+    font-family:system-ui,-apple-system,"Segoe UI",Roboto,Ubuntu,sans-serif;line-height:1.5}
+  button,input,textarea{font:inherit;color:inherit}
+  a{color:inherit}
+  .wrap{max-width:760px;margin:0 auto;padding:20px 16px 64px}
+  .paccc{font-weight:800;letter-spacing:.5px}
+  .paccc span:nth-child(1){color:var(--pink)} .paccc span:nth-child(2){color:var(--violet-soft)}
+  .paccc span:nth-child(3){color:var(--blue)} .paccc span:nth-child(4){color:var(--yellow)}
+  .paccc span:nth-child(5){color:var(--green)}
+
+  /* Login */
+  #login{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px}
+  .login-card{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:32px 24px;max-width:400px;width:100%;text-align:center}
+  .login-card h1{font-size:1.5rem;margin:8px 0 4px}
+  .login-card p{color:var(--muted);margin:0 0 22px}
+  .code-input{width:100%;padding:14px;border-radius:12px;border:2px solid var(--line);background:var(--bg);
+    text-align:center;font-size:1.4rem;letter-spacing:4px;text-transform:uppercase}
+  .code-input:focus{outline:none;border-color:var(--violet-soft)}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:999px;
+    padding:12px 22px;font-weight:700;cursor:pointer;text-decoration:none}
+  .btn-primary{background:var(--violet);color:#fff;width:100%;margin-top:14px}
+  .btn-primary:hover{background:var(--violet-soft)}
+  .btn-ghost{background:var(--panel2);border:1px solid var(--line)}
+  .error{color:var(--pink);min-height:1.5em;margin-top:10px;font-size:.95rem}
+  .demo{margin-top:14px;font-size:.85rem;color:var(--yellow)}
+
+  /* Header */
+  header{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:18px}
+  .brand small{color:var(--muted);display:block}
+  .brand h1{margin:2px 0 0;font-size:1.45rem;line-height:1.2}
+  .who{text-align:right;font-size:.85rem;color:var(--muted);flex-shrink:0}
+  .who strong{color:var(--text);letter-spacing:1px}
+  .who button{background:none;border:0;color:var(--muted);text-decoration:underline;cursor:pointer;padding:0;font-size:.85rem}
+  .sync{font-size:.8rem;margin-top:2px}
+
+  /* Progress */
+  .progress-card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px;margin-bottom:16px}
+  .progress-top{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px}
+  .progress-top b{font-size:1.6rem}
+  .bar{height:10px;background:var(--bg);border-radius:999px;overflow:hidden}
+  .bar i{display:block;height:100%;width:0;border-radius:999px;
+    background:linear-gradient(90deg,var(--pink),var(--violet-soft),var(--blue),var(--yellow),var(--green));transition:width .4s}
+  .next{margin-top:12px;font-size:.95rem;color:var(--muted)}
+  .next a{color:var(--text);font-weight:600}
+  .cal{margin-top:12px}
+
+  /* How each class works */
+  details.how{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);margin-bottom:24px}
+  details.how summary{padding:14px 18px;cursor:pointer;font-weight:700;list-style:none}
+  details.how summary::-webkit-details-marker{display:none}
+  details.how summary::after{content:"＋";float:right;color:var(--muted)}
+  details.how[open] summary::after{content:"－"}
+  .how-body{padding:0 18px 16px}
+  .how-step{display:flex;gap:12px;padding:10px 0;border-top:1px solid var(--line)}
+  .how-step .n{flex:0 0 30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;color:#161b26}
+  .how-step h4{margin:2px 0}
+  .how-step p{margin:0;color:var(--muted);font-size:.93rem}
+  .note-docente{font-size:.85rem;color:var(--muted);margin-top:10px}
+
+  /* Units */
+  .unit{margin-bottom:26px}
+  .unit-head{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:10px}
+  .unit-head h2{font-size:1.15rem;margin:0}
+  .unit-head h2 small{display:block;color:var(--muted);font-weight:500;font-size:.85rem}
+  .unit-head .count{color:var(--muted);font-size:.9rem}
+
+  .class{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);margin-bottom:10px;overflow:hidden}
+  .class.done{border-color:var(--green)}
+  .class > button.head{width:100%;background:none;border:0;padding:14px 16px;display:flex;gap:12px;align-items:center;text-align:left;cursor:pointer}
+  .ring{flex:0 0 44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.8rem;font-weight:700;
+    background:conic-gradient(var(--green) calc(var(--p)*1%),var(--bg) 0)}
+  .ring span{width:34px;height:34px;border-radius:50%;background:var(--panel);display:flex;align-items:center;justify-content:center}
+  .head .t{flex:1}
+  .head .t small{color:var(--muted);display:block;font-size:.8rem}
+  .head .t b{font-size:1rem;line-height:1.3;display:block}
+  .chev{color:var(--muted);transition:transform .2s}
+  .class.open .chev{transform:rotate(180deg)}
+  .body{display:none;padding:0 16px 16px}
+  .class.open .body{display:block}
+  .desc{color:var(--muted);margin:0 0 12px;font-size:.95rem}
+  .btn-open{background:var(--violet);color:#fff;width:100%;margin-bottom:14px}
+  .btn-open:hover{background:var(--violet-soft)}
+  .btn-open.disabled{background:var(--panel2);color:var(--muted);pointer-events:none}
+
+  .step{display:flex;gap:12px;padding:10px 4px;border-top:1px solid var(--line);align-items:flex-start}
+  .step input{appearance:none;flex:0 0 24px;height:24px;margin:2px 0 0;border-radius:7px;border:2px solid var(--line);background:var(--bg);cursor:pointer;display:grid;place-content:center}
+  .step input:checked{background:var(--green);border-color:var(--green)}
+  .step input:checked::after{content:"✓";color:#161b26;font-weight:900;font-size:15px}
+  .step input:disabled{opacity:.35;cursor:not-allowed}
+  .step label{flex:1;cursor:pointer}
+  .step label b{display:block}
+  .step label span{color:var(--muted);font-size:.88rem}
+  .step.locked label{opacity:.5;cursor:not-allowed}
+  .lock-msg{font-size:.85rem;color:var(--yellow);margin:4px 0 8px}
+
+  .notes{margin-top:12px}
+  .notes label{font-size:.88rem;color:var(--muted);display:block;margin-bottom:6px}
+  .notes textarea{width:100%;min-height:80px;border-radius:12px;border:1px solid var(--line);background:var(--bg);padding:10px;resize:vertical}
+  .notes textarea:focus{outline:none;border-color:var(--violet-soft)}
+
+  footer{color:var(--muted);font-size:.8rem;text-align:center;margin-top:30px}
+  .hidden{display:none !important}
+</style>
+</head>
+<body>
+
+<!-- ===== Pantalla de ingreso ===== -->
+<section id="login" class="hidden">
+  <div class="login-card">
+    <div class="paccc"><span>P</span><span>A</span><span>C</span><span>C</span><span>C</span></div>
+    <h1>Operador IA · Intensivo</h1>
+    <p>Escribí tu código para ver tu recorrido.</p>
+    <form id="loginForm" autocomplete="off">
+      <input id="codeInput" class="code-input" placeholder="INT-XXXX" maxlength="12" required>
+      <button class="btn btn-primary" type="submit" id="loginBtn">Entrar</button>
+    </form>
+    <div class="error" id="loginError"></div>
+    <div class="demo hidden" id="demoNote">Modo prueba: el progreso se guarda solo en este dispositivo.</div>
+  </div>
+</section>
+
+<!-- ===== Guía ===== -->
+<main id="app" class="wrap hidden">
+  <header>
+    <div class="brand">
+      <small>Operador IA · Intensivo 2026</small>
+      <h1>Mi guía de recorrido</h1>
+    </div>
+    <div class="who">
+      Código <strong id="whoCode"></strong><br>
+      <button id="logoutBtn" type="button">Salir</button>
+      <div class="sync" id="syncStatus"></div>
+    </div>
+  </header>
+
+  <div class="progress-card">
+    <div class="progress-top"><span>Mi avance</span><b id="pctText">0%</b></div>
+    <div class="bar"><i id="pctBar"></i></div>
+    <div class="next" id="nextText"></div>
+    <div class="cal hidden" id="calWrap"><a class="btn btn-ghost" id="calBtn" target="_blank" rel="noopener">📅 Sumar las clases a mi calendario</a></div>
+  </div>
+
+  <details class="how">
+    <summary>¿Cómo es cada clase? (los 6 pasos)</summary>
+    <div class="how-body" id="howBody"></div>
+  </details>
+
+  <div id="units"></div>
+
+  <footer>Tus casillas y notas se guardan con tu código, y tu docente puede ver tu avance. Si cambiás de dispositivo, entrá con el mismo código.</footer>
+</main>
+
+<script>
+/* =========================================================
+   CONFIGURACIÓN — completar después de publicar el script
+   ========================================================= */
+const SCRIPT_URL   = "";   // URL de la app web de Google Apps Script (termina en /exec)
+const CALENDAR_URL = "";   // Enlace para suscribirse al Google Calendar del trayecto (opcional)
+
+/* ===== Pasos de cada clase ===== */
+const STEPS = [
+  {id:"pretest",  name:"Pretest",  color:"var(--pink)",
+   tip:"Siempre primero. Respondé con lo que sabés hoy: no hace falta acertar.",
+   long:"Resolvelo antes que cualquier otro paso. Respondé con lo que sabés hoy; no hace falta acertar, al final vas a comparar estas respuestas con el postest."},
+  {id:"aprende",  name:"Aprende",  color:"var(--violet-soft)",
+   tip:"Mirá el video sin distracciones. Si no podés, recorré la presentación.",
+   long:"Incluye un video y una presentación. Buscá un momento sin distracciones, prestá atención e intentá pensar en los contenidos. Si no podés ver el video, recorré la presentación: tiene refuerzos visuales y esquemas."},
+  {id:"conversa", name:"Conversa", color:"var(--blue)",
+   tip:"Hablá con FlexFlix GPT (el robot abajo a la derecha). No saltees preguntas.",
+   long:"Conversá con FlexFlix GPT (el robot en la esquina inferior derecha) sobre lo que viste en Aprende. Leé atentamente, usá tus propias palabras y no saltees ninguna pregunta: esta conversación forma parte de tu hoja de entrega."},
+  {id:"crea",     name:"Crea",     color:"var(--yellow)",
+   tip:"Inspirate en una necesidad real de tu vida cotidiana.",
+   long:"Hacé una creación con una herramienta de IA. Si la consigna te parece muy amplia, buscá inspiración en una necesidad real de tu vida cotidiana: partir de un problema que conocés hace tu creación más útil."},
+  {id:"comparte", name:"Comparte", color:"var(--green)",
+   tip:"Adjuntá tu conversación con FlexFlix GPT y tu creación con IA.",
+   long:"Adjuntá tu conversación con FlexFlix GPT y tu creación con IA."},
+  {id:"postest",  name:"Postest",  color:"var(--pink)",
+   tip:"Se compara con tu pretest para ver cuánto avanzaste.",
+   long:"Acá se validan los temas de la clase, comparando tus respuestas con las del pretest."}
+];
+
+/* ===== Clases del trayecto ===== */
+const BASE = "https://app.flexflix.ai/guide/69e663862d7d3256c41ecd03?vodId=";
+const UNITS = [
+  {n:6, title:"Del valor validado al sistema", classes:[
+    {id:"6.1", title:"Convertir valor validado en requerimientos del sistema", vod:"6a7b6ee6bc4c0e7af0476f9a",
+     desc:"Definí qué tiene que hacer tu sistema, qué resultado tiene que dar y qué límites respetar."},
+    {id:"6.2", title:"Arquitectura antes de automatizar: mapa del sistema", vod:"6a7b6f29fae5f85d8f7936c4",
+     desc:"Dibujá el mapa: entradas, procesos, IA, salidas y momentos de control humano."},
+    {id:"6.3", title:"Make como esqueleto funcional del sistema", vod:"",   // ENLACE PENDIENTE
+     desc:"Armá en Make un primer flujo: una entrada, una acción automatizada y una salida."},
+    {id:"6.4", title:"Núcleo inteligente: especialista IA o agente con propósito", vod:"6a958818d23e4f8dd2689c12",
+     desc:"Definí el rol, las reglas y los límites de tu especialista IA."}
+  ]},
+  {n:7, title:"Construir, probar y ajustar", classes:[
+    {id:"7.1", title:"Versión mínima funcional: construir sin escalar", vod:"6a8706b09d0d63d3c1d37458",
+     desc:"Reducí el flujo a lo esencial para probar la función central."},
+    {id:"7.2", title:"Ajustar la lógica del sistema", vod:"6a870ca93ccad632777547cd",
+     desc:"Detectá un error, cambiá una decisión y volvé a probar."},
+    {id:"7.3", title:"Pruebas que intentan romper el sistema", vod:"6a871463bf000d05f76e54d4",
+     desc:"Probá con casos normales, ambiguos, incompletos y límite."},
+    {id:"7.4", title:"Datos mínimos para decidir ajustes", vod:"6a8718d6a848783bce901c23",
+     desc:"Mirá qué errores se repiten y decidí qué ajustar primero."}
+  ]},
+  {n:8, title:"Defender y presentar el proyecto", classes:[
+    {id:"8.1", title:"Impacto real, riesgos y límites", vod:"6a9853f73dedaab61e640cad",
+     desc:"Analizá el impacto, los riesgos y los límites de tu proyecto, sin exagerar."},
+    {id:"8.2", title:"Hacer trazable un proyecto", vod:"6a9b0040c6a82867bed7f479",
+     desc:"Documentá decisiones, pruebas y ajustes para que otros entiendan cómo lo construiste."},
+    {id:"8.3", title:"Hacer defendible el sistema", vod:"6a9b13320f8ab8403c814595",
+     desc:"Prepará argumentos y evidencia para responder preguntas difíciles."},
+    {id:"8.4", title:"Portfolio final y aprendizajes transferibles", vod:"6aa44838adf08056cc1ccfe9",
+     desc:"Reuní evidencias, decisiones y aprendizajes en tu portfolio."}
+  ]}
+];
+const ALL_CLASSES = UNITS.flatMap(u => u.classes);
+const TOTAL_STEPS = ALL_CLASSES.length * STEPS.length;
+
+/* ===== Estado ===== */
+const LS_CODE = "opia_int_code";
+const lsKey = c => "opia_int_progress_" + c;
+let code = null;
+let progress = {updated:0, classes:{}};
+let openClass = null;
+let saveTimer = null;
+
+const $ = id => document.getElementById(id);
+const store = {
+  get(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } },
+  set(k,v){ try{ localStorage.setItem(k,v); }catch(e){} },
+  del(k){ try{ localStorage.removeItem(k); }catch(e){} }
+};
+
+async function api(payload){
+  const r = await fetch(SCRIPT_URL, {
+    method:"POST",
+    headers:{"Content-Type":"text/plain;charset=utf-8"},   // evita el preflight CORS
+    body:JSON.stringify(payload)
+  });
+  return r.json();
+}
+
+function setSync(text, color){ const s=$("syncStatus"); s.textContent=text; s.style.color=color||"var(--muted)"; }
+
+function cls(id){ return progress.classes[id] || (progress.classes[id] = {steps:{}, note:""}); }
+function countClass(id){ const c=progress.classes[id]; return c ? STEPS.filter(s=>c.steps[s.id]).length : 0; }
+function countAll(){ return ALL_CLASSES.reduce((a,c)=>a+countClass(c.id),0); }
+
+/* ===== Ingreso ===== */
+async function login(raw){
+  const c = raw.trim().toUpperCase();
+  $("loginError").textContent = "";
+  $("login").classList.remove("hidden");   // queda visible hasta que el ingreso funcione
+  if(!c){ return; }
+  const local = JSON.parse(store.get(lsKey(c)) || "null");
+
+  if(!SCRIPT_URL){                         // modo prueba
+    enter(c, local || {updated:0, classes:{}});
+    return;
+  }
+  $("loginBtn").disabled = true; $("loginBtn").textContent = "Buscando…";
+  try{
+    const res = await api({action:"load", code:c});
+    if(!res.ok){
+      $("loginError").textContent = "No encontramos ese código. Revisalo y probá de nuevo.";
+      return;
+    }
+    const remote = res.progress || {updated:0, classes:{}};
+    // Si hay cambios locales más nuevos (por ejemplo, hechos sin conexión), se conservan.
+    const best = (local && local.updated > (remote.updated||0)) ? local : remote;
+    enter(c, best);
+    if(best === local) scheduleSave(0);
+  }catch(e){
+    if(local){ enter(c, local); setSync("Sin conexión: se guarda en este dispositivo","var(--yellow)"); }
+    else $("loginError").textContent = "No pudimos conectarnos. Revisá tu conexión e intentá otra vez.";
+  }finally{
+    $("loginBtn").disabled = false; $("loginBtn").textContent = "Entrar";
+  }
+}
+
+function enter(c, prog){
+  code = c; progress = prog;
+  if(!progress.classes) progress.classes = {};
+  store.set(LS_CODE, c);
+  store.set(lsKey(c), JSON.stringify(progress));
+  $("whoCode").textContent = c;
+  $("login").classList.add("hidden");
+  $("app").classList.remove("hidden");
+  if(!SCRIPT_URL) setSync("Modo prueba","var(--yellow)"); else setSync("Guardado ✓","var(--green)");
+  openClass = firstPending();
+  render();
+}
+
+function logout(){
+  store.del(LS_CODE);
+  code = null;
+  $("app").classList.add("hidden");
+  $("login").classList.remove("hidden");
+  $("codeInput").value = "";
+}
+
+/* ===== Guardado ===== */
+function touch(){
+  progress.updated = Date.now();
+  store.set(lsKey(code), JSON.stringify(progress));
+  scheduleSave(900);
+}
+function scheduleSave(delay){
+  if(!SCRIPT_URL) return;
+  clearTimeout(saveTimer);
+  setSync("Guardando…");
+  saveTimer = setTimeout(async ()=>{
+    try{
+      const res = await api({action:"save", code, progress});
+      if(res.ok) setSync("Guardado ✓","var(--green)");
+      else setSync("No se pudo guardar","var(--pink)");
+    }catch(e){
+      setSync("Sin conexión: se guarda en este dispositivo","var(--yellow)");
+    }
+  }, delay);
+}
+
+/* ===== Interfaz ===== */
+function firstPending(){
+  const c = ALL_CLASSES.find(c => countClass(c.id) < STEPS.length);
+  return c ? c.id : null;
+}
+
+function renderHow(){
+  $("howBody").innerHTML = STEPS.map((s,i)=>`
+    <div class="how-step">
+      <div class="n" style="background:${s.color}">${i+1}</div>
+      <div><h4>${s.name}</h4><p>${s.long}</p></div>
+    </div>`).join("");
+}
+
+function renderProgress(){
+  const done = countAll();
+  const pct = Math.round(done / TOTAL_STEPS * 100);
+  $("pctText").textContent = pct + "%";
+  $("pctBar").style.width = pct + "%";
+  const next = firstPending();
+  if(!next){ $("nextText").innerHTML = "🎉 ¡Completaste todo el recorrido!"; return; }
+  const c = ALL_CLASSES.find(x=>x.id===next);
+  const pendingStep = STEPS.find(s=>!cls(next).steps[s.id]);
+  $("nextText").innerHTML = `Seguís con: <a href="#c-${c.id.replace('.','-')}" data-goto="${c.id}">Clase ${c.id} · ${c.title}</a> — paso <b>${pendingStep.name}</b>`;
+}
+
+function renderUnits(){
+  $("units").innerHTML = UNITS.map(u=>{
+    const uDone = u.classes.filter(c=>countClass(c.id)===STEPS.length).length;
+    return `
+    <section class="unit">
+      <div class="unit-head">
+        <h2><small>Unidad ${u.n}</small>${u.title}</h2>
+        <span class="count">${uDone}/${u.classes.length} clases</span>
+      </div>
+      ${u.classes.map(renderClass).join("")}
+    </section>`;
+  }).join("");
+}
+
+function esc(s){ return String(s).replace(/[&<>"]/g, m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[m])); }
+
+function renderClass(c){
+  const n = countClass(c.id);
+  const st = cls(c.id).steps;
+  const preDone = !!st.pretest;
+  const pct = Math.round(n/STEPS.length*100);
+  const link = c.vod
+    ? `<a class="btn btn-open" href="${BASE+c.vod}" target="_blank" rel="noopener">▶ Abrir la clase en FlexFlix</a>`
+    : `<span class="btn btn-open disabled">Enlace disponible pronto</span>`;
+  return `
+  <article class="class ${n===STEPS.length?'done':''} ${openClass===c.id?'open':''}" id="c-${c.id.replace('.','-')}">
+    <button class="head" type="button" data-toggle="${c.id}" aria-expanded="${openClass===c.id}">
+      <div class="ring" style="--p:${pct}"><span>${n===STEPS.length?'✓':n+'/6'}</span></div>
+      <div class="t"><small>Clase ${c.id}</small><b>${c.title}</b></div>
+      <span class="chev">▾</span>
+    </button>
+    <div class="body">
+      <p class="desc">${c.desc}</p>
+      ${link}
+      ${preDone ? "" : `<div class="lock-msg">🔒 Empezá por el pretest para habilitar los demás pasos.</div>`}
+      ${STEPS.map(s=>{
+        const locked = s.id!=="pretest" && !preDone;
+        const idAttr = `s-${c.id}-${s.id}`;
+        return `
+        <div class="step ${locked?'locked':''}">
+          <input type="checkbox" id="${idAttr}" data-class="${c.id}" data-step="${s.id}" ${st[s.id]?'checked':''} ${locked?'disabled':''}>
+          <label for="${idAttr}"><b>${s.name}</b><span>${s.tip}</span></label>
+        </div>`;
+      }).join("")}
+      <div class="notes">
+        <label for="n-${c.id}">📝 Notas de mi proyecto (ideas, decisiones, qué quiero recordar)</label>
+        <textarea id="n-${c.id}" data-note="${c.id}" placeholder="Escribí acá…">${esc(cls(c.id).note||"")}</textarea>
+      </div>
+    </div>
+  </article>`;
+}
+
+function render(){ renderProgress(); renderUnits(); }
+
+/* ===== Eventos ===== */
+document.addEventListener("click", e=>{
+  const t = e.target.closest("[data-toggle]");
+  if(t){ const id=t.dataset.toggle; openClass = (openClass===id? null : id); renderUnits(); return; }
+  const g = e.target.closest("[data-goto]");
+  if(g){ e.preventDefault(); openClass=g.dataset.goto; renderUnits();
+    document.getElementById("c-"+openClass.replace('.','-')).scrollIntoView({behavior:"smooth",block:"start"}); }
+});
+document.addEventListener("change", e=>{
+  const cb = e.target.closest("input[data-step]");
+  if(!cb) return;
+  const c = cls(cb.dataset.class);
+  c.steps[cb.dataset.step] = cb.checked;
+  touch(); render();
+});
+document.addEventListener("input", e=>{
+  const ta = e.target.closest("textarea[data-note]");
+  if(!ta) return;
+  cls(ta.dataset.note).note = ta.value;
+  touch();
+});
+$("loginForm").addEventListener("submit", e=>{ e.preventDefault(); login($("codeInput").value); });
+$("logoutBtn").addEventListener("click", logout);
+
+/* ===== Inicio ===== */
+renderHow();
+if(CALENDAR_URL){ $("calBtn").href = CALENDAR_URL; $("calWrap").classList.remove("hidden"); }
+if(!SCRIPT_URL) $("demoNote").classList.remove("hidden");
+const saved = store.get(LS_CODE);
+if(saved){ $("codeInput").value = saved; login(saved); }
+else $("login").classList.remove("hidden");
+</script>
+</body>
+</html>
