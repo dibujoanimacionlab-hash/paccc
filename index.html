@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Guía de recorrido · Operador IA Intensivo 2026</title>
+<title>Guía de recorrido · Operador IA 4.º y 5.º año</title>
 <style>
   :root{
     --bg:#161b26; --panel:#222937; --panel2:#2b3343; --line:#3a4356;
@@ -123,7 +123,7 @@
 <section id="login" class="hidden">
   <div class="login-card">
     <div class="paccc"><span>P</span><span>A</span><span>C</span><span>C</span><span>C</span></div>
-    <h1>Operador IA · Intensivo</h1>
+    <h1>Operador IA · 4.º y 5.º</h1>
     <p>Escribí tu código para ver tu recorrido.</p>
     <form id="loginForm" autocomplete="off">
       <input id="codeInput" class="code-input" placeholder="INT-XXXX" maxlength="12" required>
@@ -138,7 +138,7 @@
 <main id="app" class="wrap hidden">
   <header>
     <div class="brand">
-      <small>Operador IA · Intensivo 2026</small>
+      <small>Operador IA · 4.º y 5.º año</small>
       <h1>Mi guía de recorrido</h1>
     </div>
     <div class="who">
@@ -195,45 +195,47 @@ const STEPS = [
 ];
 
 /* ===== Clases del trayecto ===== */
-const BASE = "https://app.flexflix.ai/guide/69e663862d7d3256c41ecd03?vodId=";
+const BASE = "https://app.flexflix.ai/guide/?vodId=";
 const UNITS = [
-  {n:6, title:"Del valor validado al sistema", classes:[
-    {id:"6.1", title:"Convertir valor validado en requerimientos del sistema", vod:"6a7b6ee6bc4c0e7af0476f9a",
-     desc:"Definí qué tiene que hacer tu sistema, qué resultado tiene que dar y qué límites respetar."},
-    {id:"6.2", title:"Arquitectura antes de automatizar: mapa del sistema", vod:"6a7b6f29fae5f85d8f7936c4",
-     desc:"Dibujá el mapa: entradas, procesos, IA, salidas y momentos de control humano."},
-    {id:"6.3", title:"Make como esqueleto funcional del sistema", vod:"",   // ENLACE PENDIENTE
-     desc:"Armá en Make un primer flujo: una entrada, una acción automatizada y una salida."},
-    {id:"6.4", title:"Núcleo inteligente: especialista IA o agente con propósito", vod:"6a958818d23e4f8dd2689c12",
-     desc:"Definí el rol, las reglas y los límites de tu especialista IA."}
+  {n:6, title:"De las partes al sistema", classes:[
+    {id:"6.1", title:"Integrar pensamiento y proceso", vod:"6a1f5625efb57fdf58fd41b0",
+     desc:"Pensá cómo se conectan las partes de tu proyecto en un mismo sistema, con un propósito común."},
+    {id:"6.2", title:"Flujos que usan IA con intención", vod:"6a1f561c476fc8380a1619e1",
+     desc:"Decidí en qué parte del flujo la IA aporta valor, en vez de usarla porque sí."},
+    {id:"6.3", title:"Decisiones automáticas y decisiones humanas", vod:"6a1f562fefb57fdf58fd41be",
+     desc:"Separá lo que puede resolver el sistema de lo que queda bajo criterio humano."},
+    {id:"6.4", title:"Preparar una solución integrada", vod:"6a42a7c4522e0f454ff65cac",
+     desc:"Revisá todos los componentes de tu proyecto y ajustá lo que no encaja."}
   ]},
-  {n:7, title:"Construir, probar y ajustar", classes:[
-    {id:"7.1", title:"Versión mínima funcional: construir sin escalar", vod:"6a8706b09d0d63d3c1d37458",
-     desc:"Reducí el flujo a lo esencial para probar la función central."},
-    {id:"7.2", title:"Ajustar la lógica del sistema", vod:"6a870ca93ccad632777547cd",
-     desc:"Detectá un error, cambiá una decisión y volvé a probar."},
-    {id:"7.3", title:"Pruebas que intentan romper el sistema", vod:"6a871463bf000d05f76e54d4",
-     desc:"Probá con casos normales, ambiguos, incompletos y límite."},
-    {id:"7.4", title:"Datos mínimos para decidir ajustes", vod:"6a8718d6a848783bce901c23",
-     desc:"Mirá qué errores se repiten y decidí qué ajustar primero."}
+  {n:7, title:"El proyecto de punta a punta", classes:[
+    {id:"7.1", title:"Cómo identificar un problema abordable", vod:"6a42c50198fa3da0e2e9d155",
+     desc:"Elegí un problema claro, concreto y posible de trabajar. Primero el foco, después la herramienta."},
+    {id:"7.2", title:"Diseñar una solución con criterio", vod:"6a42c4f6e67eb9024fd29e7a",
+     desc:"Definí qué hace la IA, qué hacen los flujos y qué decide una persona, antes de implementar."},
+    {id:"7.3", title:"Prototipar y probar", vod:"6a42c513ba23cb7a135bd1ef",
+     desc:"Armá una primera versión y probala para ver si tus decisiones funcionan y encontrar errores."},
+    {id:"7.4", title:"Documentar decisiones del proyecto", vod:"6a42c528d497318c784a3d18",
+     desc:"Registrá decisiones, ajustes y criterios para que otra persona entienda cómo y por qué lo construiste."}
   ]},
-  {n:8, title:"Defender y presentar el proyecto", classes:[
-    {id:"8.1", title:"Impacto real, riesgos y límites", vod:"6a9853f73dedaab61e640cad",
-     desc:"Analizá el impacto, los riesgos y los límites de tu proyecto, sin exagerar."},
-    {id:"8.2", title:"Hacer trazable un proyecto", vod:"6a9b0040c6a82867bed7f479",
-     desc:"Documentá decisiones, pruebas y ajustes para que otros entiendan cómo lo construiste."},
-    {id:"8.3", title:"Hacer defendible el sistema", vod:"6a9b13320f8ab8403c814595",
-     desc:"Prepará argumentos y evidencia para responder preguntas difíciles."},
-    {id:"8.4", title:"Portfolio final y aprendizajes transferibles", vod:"6aa44838adf08056cc1ccfe9",
-     desc:"Reuní evidencias, decisiones y aprendizajes en tu portfolio."}
+  {n:8, title:"Ajustar, estabilizar y defender", classes:[
+    {id:"8.1", title:"Ajustar el problema y la solución", vod:"6a59224bd8f8400e5383ab7c",
+     desc:"Revisá si tu solución sigue respondiendo al problema y corregí los desajustes."},
+    {id:"8.2", title:"Consolidar el núcleo inteligente", vod:"6a5a3ecdc8021500de9fe428",
+     desc:"Usá las pruebas para validar decisiones y fortalecer la parte de IA de tu proyecto."},
+    {id:"8.3", title:"Integrar y estabilizar el sistema", vod:"6a592dadf2663b99e36f1b7b",
+     desc:"Hacé que la IA, los procesos y las automatizaciones funcionen juntos de forma estable."},
+    {id:"8.4", title:"Testear, fallar y mejorar", vod:"6a59300e3699956e13ca4af5",
+     desc:"Probá con casos reales e inesperados y usá los errores para mejorar."},
+    {id:"8.5", title:"Comunicar y defender el proyecto", vod:"6a593e1027cddd99351badb1",
+     desc:"Prepará tu presentación y explicá las decisiones detrás de tu sistema."}
   ]}
 ];
 const ALL_CLASSES = UNITS.flatMap(u => u.classes);
 const TOTAL_STEPS = ALL_CLASSES.length * STEPS.length;
 
 /* ===== Estado ===== */
-const LS_CODE = "opia_int_code";
-const lsKey = c => "opia_int_progress_" + c;
+const LS_CODE = "opia_45_code";
+const lsKey = c => "opia_45_progress_" + c;
 let code = null;
 let progress = {updated:0, classes:{}};
 let openClass = null;
